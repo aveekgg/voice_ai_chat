@@ -39,20 +39,30 @@ All colors MUST be HSL.
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Voice Support Gradient Colors */
+    --gradient-start: 220 90% 56%;
+    --gradient-mid: 280 80% 60%;
+    --gradient-end: 340 75% 55%;
+    
+    /* Chat bubble colors */
+    --bubble-user: 0 0% 100%;
+    --bubble-user-foreground: 222.2 84% 4.9%;
+    --bubble-ai: 0 0% 100%;
+    --bubble-ai-foreground: 222.2 84% 4.9%;
+    
+    /* Call button */
+    --call-active: 0 72% 51%;
+    --call-active-foreground: 0 0% 100%;
+    --call-start: 142 76% 36%;
+    --call-start-foreground: 0 0% 100%;
   }
 
   .dark {
@@ -91,6 +101,17 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Voice Support Gradient Colors - Dark mode */
+    --gradient-start: 220 85% 45%;
+    --gradient-mid: 280 75% 50%;
+    --gradient-end: 340 70% 45%;
+    
+    /* Chat bubble colors - Dark mode */
+    --bubble-user: 220 20% 20%;
+    --bubble-user-foreground: 210 40% 98%;
+    --bubble-ai: 0 0% 20%;
+    --bubble-ai-foreground: 210 40% 98%;
   }
 }
 
@@ -102,4 +123,37 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Voice support gradient background */
+.voice-gradient-bg {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--gradient-start)) 0%,
+    hsl(var(--gradient-mid)) 50%,
+    hsl(var(--gradient-end)) 100%
+  );
+}
+
+/* Frosted glass effect for chat bubbles */
+.glass-bubble {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: hsla(var(--bubble-user) / 0.85);
+}
+
+/* Pulsing animation for active call */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.call-pulse {
+  animation: pulse-ring 1.5s ease-out infinite;
 }
