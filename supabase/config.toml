@@ -1,4 +1,4 @@
-project_id = "nixdjrjcchmhkkluctdo"
+project_id = "pejfwjmtrkpciyydttvd"
 
 [functions.elevenlabs-conversation-token]
 verify_jwt = false

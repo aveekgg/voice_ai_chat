@@ -25,7 +25,10 @@ export function SpeakingIndicator({ isSpeaking, isAI = false }: SpeakingIndicato
         ))}
       </div>
       <span className="text-white/80 text-sm">
-        {isSpeaking ? (isAI ? "AI speaking..." : "Listening...") : "Ready"}
+        {isSpeaking 
+          ? (isAI ? "AI speaking..." : "You're speaking...") 
+          : "Ready"
+        }
       </span>
     </div>
   );

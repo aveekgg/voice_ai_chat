@@ -5,7 +5,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const ELEVENLABS_AGENT_ID = "your-agent-id"; // User will configure this
+const ELEVENLABS_AGENT_ID = "agent_5401kep4v3j7ebv9nd8p3f8sr5k7"; // Replace with your actual ElevenLabs agent ID
 
 serve(async (req) => {
   // Handle CORS preflight requests

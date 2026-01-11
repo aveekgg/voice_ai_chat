@@ -157,3 +157,42 @@ All colors MUST be HSL.
 .call-pulse {
   animation: pulse-ring 1.5s ease-out infinite;
 }
+
+/* Hide scrollbar for carousel */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth scroll snap */
+.snap-x {
+  scroll-snap-type: x mandatory;
+}
+
+.snap-start {
+  scroll-snap-align: start;
+}
+
+/* Safe area for mobile devices with notches */
+@supports (padding: max(0px)) {
+  .voice-gradient-bg {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+
+/* Force word breaking for long text in chat bubbles */
+.overflow-wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.word-break-break-word {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
